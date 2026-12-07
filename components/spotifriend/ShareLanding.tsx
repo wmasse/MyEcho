@@ -178,45 +178,6 @@ function Action({
   );
 }
 
-function ServiceActions({ item }: { item: MusicItem }) {
-  // Lead with the service the link was made on.
-  const order: Service[] = item.spotifyId && !item.appleId ? ["spotify", "appleMusic"] : item.appleId && !item.spotifyId ? ["appleMusic", "spotify"] : ["spotify", "appleMusic"];
-  return (
-    <div className="-ml-4 mt-6 flex flex-wrap gap-1">
-      {order.map((s, i) => (
-        <Action key={s} href={serviceURL(item, s)} prominent={i === 0}>
-          {s === "spotify" ? "Open in Spotify" : "Open in Apple Music"}
-        </Action>
-      ))}
-    </div>
-  );
-}
-
-function Preview({ url }: { url?: string }) {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState(false);
-  if (!url) return null;
-  return (
-    <>
-      <audio ref={audio} src={url} preload="none" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
-      <button
-        type="button"
-        onClick={() => {
-          const a = audio.current;
-          if (!a) return;
-          if (playing) a.pause();
-          else void a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-        }}
-        className="-ml-3 mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.95rem] font-semibold transition hover:bg-[#FF7A45]/10 active:scale-[0.97]"
-        style={{ color: ACCENT }}
-      >
-        <span aria-hidden>{playing ? "❚❚" : "▶"}</span>
-        {playing ? "Pause preview" : "Play a preview"}
-      </button>
-    </>
-  );
-}
-
 function GetTheApp({ appLink, title, body, openLabel }: { appLink: string; title: string; body: string; openLabel: string }) {
   return (
     <section className="mt-14 border-t border-white/10 pt-8">
@@ -224,7 +185,7 @@ function GetTheApp({ appLink, title, body, openLabel }: { appLink: string; title
       <p className="mt-1 text-[0.95rem] leading-relaxed text-[#F4F2EE]/65">{body}</p>
       <div className="-ml-4 mt-4 flex flex-wrap gap-1">
         <Action href={appLink}>{openLabel}</Action>
-        <Action href={GET_APP_URL}>Get the Echo app</Action>
+        <Action href={GET_APP_URL}>Get Echo</Action>
       </div>
     </section>
   );
@@ -265,24 +226,110 @@ function PickView({ pick, appLink }: { pick: SharedPick; appLink: string }) {
   const [item] = useEnriched(useStable([pick.item]));
   const who = firstName(pick.fromName);
   useTitle(`${who} put you on to “${item.name}”`);
+  const order: Service[] =
+    item.appleId && !item.spotifyId ? ["appleMusic", "spotify"] : ["spotify", "appleMusic"];
   return (
-    <Page color={item.color}>
-      <Eyebrow>{pick.fromEmoji ? `${pick.fromEmoji} ` : ""}{pick.fromName} put you on to</Eyebrow>
-      <div className="mt-8 flex justify-center">
-        <Art item={item} size={280} glow />
+    <>
+      {/* Art hero: full-bleed cover, a scrim, white type and one glass strip of actions. */}
+      <section
+        className="relative mx-auto flex min-h-[min(78vh,46rem)] w-full max-w-[56rem] flex-col justify-end overflow-hidden sm:mt-6 sm:rounded-[30px]"
+        style={{ background: item.color ?? "#2a2a2e" }}
+      >
+        {item.artwork && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.artwork} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        )}
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgb(0 0 0 / 0.35), transparent 20%, transparent 30%, rgb(0 0 0 / 0.6) 58%, rgb(0 0 0 / 0.9) 100%)",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[34rem] px-5 pb-7 pt-40 text-white [text-shadow:0_2px_10px_rgb(0_0_0/0.3)]">
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/85">
+            {pick.fromEmoji ? `${pick.fromEmoji} ` : ""}
+            {pick.fromName} put you on to
+          </p>
+          <h1 className="mt-2 text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.03em]">{item.name}</h1>
+          <p className="mt-2 text-[1.02rem] text-white/80">{subtitle(item)}</p>
+          {pick.note && (
+            <p className="mt-4 font-serif text-[1.4rem] italic leading-snug text-white/95">“{pick.note}”</p>
+          )}
+          <HeroStrip>
+            {order.map((s) => (
+              <HeroWord key={s} href={serviceURL(item, s)}>
+                {s === "spotify" ? "Spotify" : "Apple Music"}
+              </HeroWord>
+            ))}
+            {item.preview ? <HeroPreview url={item.preview} /> : null}
+          </HeroStrip>
+        </div>
+      </section>
+      <div className="relative mx-auto flex w-full max-w-[34rem] flex-col px-5 pb-12">
+        <GetTheApp
+          appLink={appLink}
+          title={`Remember that ${who} put you on`}
+          body={`Echo keeps every song your friends send you, credited to them, so you can see whose taste hits. Open this in the app and it's saved to ${who}.`}
+          openLabel="Save in Echo"
+        />
+        <Footer />
       </div>
-      <h1 className="mt-8 text-[2.1rem] font-bold leading-tight tracking-tight">{item.name}</h1>
-      <p className="mt-1 text-[1.02rem] text-[#F4F2EE]/65">{subtitle(item)}</p>
-      <Preview url={item.preview} />
-      {pick.note && <Quote text={pick.note} by={who} />}
-      <ServiceActions item={item} />
-      <GetTheApp
-        appLink={appLink}
-        title={`Remember that ${who} put you on`}
-        body={`Echo keeps every song your friends send you, credited to them, so you can see whose taste hits. Open this in the app and it's saved to ${who}.`}
-        openLabel="Save in Echo"
-      />
-    </Page>
+    </>
+  );
+}
+
+/** The hero's actions: one translucent glass capsule, white words, faint dots between them. */
+function HeroStrip({ children }: { children: React.ReactNode }) {
+  const items = (Array.isArray(children) ? children.flat() : [children]).filter(Boolean);
+  return (
+    <div className="mt-5 inline-flex h-11 items-center rounded-full bg-white/15 px-1 ring-1 ring-white/25 backdrop-blur-xl">
+      {items.map((child, i) => (
+        <span key={i} className="flex items-center">
+          {i > 0 && (
+            <span aria-hidden className="px-0.5 font-bold text-white/45">
+              ·
+            </span>
+          )}
+          {child}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const heroWord =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-[0.95rem] font-semibold text-white transition active:scale-95 active:opacity-50";
+
+function HeroWord({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={heroWord}>
+      {children}
+    </a>
+  );
+}
+
+function HeroPreview({ url }: { url?: string }) {
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [playing, setPlaying] = useState(false);
+  if (!url) return null;
+  return (
+    <>
+      <audio ref={audio} src={url} preload="none" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
+      <button
+        type="button"
+        className={heroWord}
+        onClick={() => {
+          const a = audio.current;
+          if (!a) return;
+          if (playing) a.pause();
+          else void a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+        }}
+      >
+        {playing ? "Pause" : "Preview"}
+      </button>
+    </>
   );
 }
 
@@ -445,7 +492,7 @@ function Invalid() {
       </p>
       <div className="-ml-4 mt-6">
         <Action href={GET_APP_URL} prominent>
-          Get the Echo app
+          Get Echo
         </Action>
       </div>
     </Page>
