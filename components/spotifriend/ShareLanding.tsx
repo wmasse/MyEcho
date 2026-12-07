@@ -224,7 +224,7 @@ function GetTheApp({ appLink, title, body, openLabel }: { appLink: string; title
       <p className="mt-1 text-[0.95rem] leading-relaxed text-[#F4F2EE]/65">{body}</p>
       <div className="-ml-4 mt-4 flex flex-wrap gap-1">
         <Action href={appLink}>{openLabel}</Action>
-        <Action href={GET_APP_URL}>Get Spotifriend</Action>
+        <Action href={GET_APP_URL}>Get the Echo app</Action>
       </div>
     </section>
   );
@@ -233,7 +233,7 @@ function GetTheApp({ appLink, title, body, openLabel }: { appLink: string; title
 function Footer() {
   return (
     <footer className="mt-auto pt-16 text-xs text-[#F4F2EE]/40">
-      Spotifriend remembers which friend put you on to every song. This link&apos;s contents stay in your browser.
+      Echo remembers which friend put you on to every song. This link&apos;s contents stay in your browser.
     </footer>
   );
 }
@@ -279,8 +279,8 @@ function PickView({ pick, appLink }: { pick: SharedPick; appLink: string }) {
       <GetTheApp
         appLink={appLink}
         title={`Remember that ${who} put you on`}
-        body={`Spotifriend keeps every song your friends send you, credited to them, so you can see whose taste hits. Open this in the app and it's saved to ${who}.`}
-        openLabel="Save in Spotifriend"
+        body={`Echo keeps every song your friends send you, credited to them, so you can see whose taste hits. Open this in the app and it's saved to ${who}.`}
+        openLabel="Save in Echo"
       />
     </Page>
   );
@@ -293,7 +293,7 @@ function InviteView({ invite, appLink }: { invite: FriendInvite; appLink: string
   const who = firstName(invite.name);
   const color = friendColor(invite.colorIndex);
   const service: Service = invite.service ?? "spotify";
-  useTitle(`Add ${who} on Spotifriend`);
+  useTitle(`Add ${who} on Echo`);
   return (
     <Page color={color}>
       <Eyebrow>Invite</Eyebrow>
@@ -313,7 +313,7 @@ function InviteView({ invite, appLink }: { invite: FriendInvite; appLink: string
       </div>
       <div className="mt-8 flex justify-center">
         <Action href={appLink} prominent>
-          Add {who} in Spotifriend
+          Add {who} in Echo
         </Action>
       </div>
       {favorites.length > 0 && (
@@ -337,7 +337,7 @@ function InviteView({ invite, appLink }: { invite: FriendInvite; appLink: string
       <GetTheApp
         appLink={appLink}
         title="Swap songs, keep score"
-        body={`With Spotifriend you'll remember every song ${who} puts you on to, send them yours, and see whose taste hits.`}
+        body={`With Echo you'll remember every song ${who} puts you on to, send them yours, and see whose taste hits.`}
         openLabel={`Add ${who}`}
       />
     </Page>
@@ -378,7 +378,7 @@ function MixView({ mix, appLink }: { mix: SharedMix; appLink: string }) {
       {mix.note && <Quote text={mix.note} by={who} />}
       <div className="-ml-4 mt-6 flex flex-wrap items-center gap-1">
         <Action href={appLink} prominent>
-          Save in Spotifriend
+          Save in Echo
         </Action>
       </div>
       <div className="mt-8 flex items-center gap-1 text-sm" role="radiogroup" aria-label="Open songs in">
@@ -419,7 +419,7 @@ function MixView({ mix, appLink }: { mix: SharedMix; appLink: string }) {
       <GetTheApp
         appLink={appLink}
         title="Make mixes with your friends"
-        body={`Spotifriend builds mixes from the songs your friends put you on to — for them, from them, or blended with them.`}
+        body={`Echo builds mixes from the songs your friends put you on to — for them, from them, or blended with them.`}
         openLabel="Save this mix"
       />
     </Page>
@@ -445,7 +445,7 @@ function Invalid() {
       </p>
       <div className="-ml-4 mt-6">
         <Action href={GET_APP_URL} prominent>
-          Get Spotifriend
+          Get the Echo app
         </Action>
       </div>
     </Page>

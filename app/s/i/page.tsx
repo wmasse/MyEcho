@@ -4,13 +4,13 @@ import ShareLanding from "@/components/spotifriend/ShareLanding";
 // The share itself is in the URL fragment, which never reaches the server,
 // so this page is static and decodes everything in the browser.
 export const metadata: Metadata = {
-  title: "Add me on Spotifriend · Spotifriend",
-  description: "Open it in Spotify or Apple Music, and keep track of who put you on with Spotifriend.",
+  title: "Add me on Echo",
+  description: "Open it in Spotify or Apple Music, and keep track of who put you on with Echo.",
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Add me on Spotifriend",
-    description: "Sent with Spotifriend. Opens in Spotify or Apple Music.",
-    siteName: "Spotifriend",
+    title: "Add me on Echo",
+    description: "Sent with Echo. Opens in Spotify or Apple Music.",
+    siteName: "Echo",
     type: "website",
   },
   referrer: "no-referrer",

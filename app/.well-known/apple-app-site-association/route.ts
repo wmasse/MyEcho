@@ -1,7 +1,7 @@
 import { APPLE_TEAM_ID, BUNDLE_IDS } from "@/lib/spotifriend/config";
 
 /*
- * Universal links for Spotifriend share pages (/s/p, /s/i, /s/m): with the
+ * Universal links for Echo share pages (Spotifriend links) (/s/p, /s/i, /s/m): with the
  * app installed they open straight in it, fragment and all. Static, so it's
  * prerendered at build time. Apple fetches it through its CDN, which needs
  * a 200 with JSON and no redirects.
